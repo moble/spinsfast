@@ -119,6 +119,8 @@ def salm2map(salm, s, lmax, Ntheta, Nphi):
         raise ValueError("Input value of lmax={0} ".format(lmax)
                          + "is not allowed; it must be greater than 0 and should be greater "
                          + "than |s|={0}.".format(abs(s)))
+    if lmax > 23169:
+        raise ValueError("Input value of lmax={0} is not allowed; it must not exceed 23169.".format(lmax))
     import numpy as np
     salm = np.ascontiguousarray(salm, dtype=np.complex128)
     if salm.shape[-1] < N_lm(lmax):
@@ -205,6 +207,8 @@ def map2salm(map, s, lmax):
     >>> salm = spinsfast.map2salm(map, s, lmax)
 
     """
+    if lmax > 23169:
+        raise ValueError("Input value of lmax={0} is not allowed; it must not exceed 23169.".format(lmax))
     import numpy as np
     map = np.ascontiguousarray(map, dtype=np.complex128)
     salm = np.empty(map.shape[:-2]+(N_lm(lmax),), dtype=np.complex128)
